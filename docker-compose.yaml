@@ -25,3 +25,15 @@ services:
       KAFKA_AUTHORIZER_CLASS_NAME: org.apache.kafka.metadata.authorizer.StandardAuthorizer
       KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND: 'true'
       KAFKA_SUPER_USERS: 'User:anonymous'
+
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+
+
+
+networks:
+  demo-net:
+
+
+volumes:
+  kafka-data:
