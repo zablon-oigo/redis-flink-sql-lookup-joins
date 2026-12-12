@@ -79,6 +79,18 @@ services:
       - demo-net
 
 
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: redis-insight
+    restart: unless-stopped
+    depends_on:
+      - redis
+    ports:
+      - "8001:5540"
+    volumes:
+      - redisinsight_data:/data
+    networks:
+      - demo-net
 
 
 networks:
