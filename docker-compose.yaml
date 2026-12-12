@@ -9,7 +9,7 @@ services:
       - demo-net
     environment:
       KAFKA_NODE_ID: 101
-      CLUSTER_ID: 'xtzWWN4bTjitpL3kfd9s5g'
+      CLUSTER_ID: v7SDLlfrsN-KQ9F0MpiT0A
       KAFKA_CONTROLLER_QUORUM_VOTERS: '101@kafka:29093'
       KAFKA_PROCESS_ROLES: 'broker,controller'
       KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka:29092,PLAINTEXT_HOST://host.docker.internal:9092'
