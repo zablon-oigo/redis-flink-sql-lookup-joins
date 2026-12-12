@@ -61,7 +61,8 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
     volumes:
-      - db-data:/docker-entrypoint-initdb.d/
+      - ./db:/docker-entrypoint-initdb.d/
+      - db-data:/var/lib/postgresql/data
 
 networks:
   demo-net:
