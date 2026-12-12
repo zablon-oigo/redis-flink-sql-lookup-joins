@@ -47,6 +47,21 @@ services:
                 properties:
                   bootstrap.servers: "kafka:9092"
 
+  postgres:
+    image: postgres:15
+    restart: "no"
+    container_name: postgres
+    hostname: postgres
+    ports:
+      - 54321:5432
+    networks:
+      - demo-net
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/docker-entrypoint-initdb.d/
 
 networks:
   demo-net:
@@ -54,3 +69,4 @@ networks:
 
 volumes:
   kafka-data:
+  db-data:
