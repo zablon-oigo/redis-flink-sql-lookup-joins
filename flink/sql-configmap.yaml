@@ -31,3 +31,16 @@ data:
         'command' = 'get',
         'value.data.structure' = 'column'
     );
+
+    CREATE TABLE discounted_orders (
+        order_id BIGINT,
+        customer_id STRING,
+        price DECIMAL(10, 2),
+        discount DECIMAL(5, 2),
+        discountedPrice DECIMAL(10, 2)
+    ) WITH (
+        'connector' = 'kafka',
+        'topic' = 'discounted-orders',
+        'properties.bootstrap.servers' = 'host.docker.internal:9092',
+        'format' = 'json'
+    );
