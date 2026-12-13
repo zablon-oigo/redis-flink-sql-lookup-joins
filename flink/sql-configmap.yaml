@@ -1,0 +1,21 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: redis-lookup-join-sql
+  namespace: flink
+data:
+  job.sql: |
+    CREATE TABLE orders (
+        order_id BIGINT,
+        customer_id STRING,
+        price DECIMAL(10, 2),
+        proc_time AS PROCTIME()
+    ) WITH (
+        'connector' = 'kafka',
+        'topic' = 'orders',
+        'properties.bootstrap.servers' = 'host.docker.internal:9092',
+        'properties.group.id' = 'flink-redis-lookup-join',
+        'scan.startup.mode' = 'earliest-offset',
+        'format' = 'json'
+    );
