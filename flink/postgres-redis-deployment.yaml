@@ -1,0 +1,11 @@
+---
+apiVersion: flink.apache.org/v1beta1
+kind: FlinkDeployment
+metadata:
+  name: postgres-to-redis
+  namespace: flink
+spec:
+  image: zablondev/flink-sql-runner-redis:v1
+  imagePullPolicy: Always
+  flinkVersion: v1_20
+  serviceAccount: flink
