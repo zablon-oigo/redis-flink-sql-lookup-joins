@@ -19,3 +19,15 @@ data:
         'scan.startup.mode' = 'earliest-offset',
         'format' = 'json'
     );
+
+     CREATE TABLE redis_customer_discounts (
+        customer_id STRING,
+        discount STRING
+    ) WITH (
+        'connector' = 'redis',
+        'host' = 'host.docker.internal',
+        'port' = '6379',
+        'redis-mode' = 'single',
+        'command' = 'get',
+        'value.data.structure' = 'column'
+    );
