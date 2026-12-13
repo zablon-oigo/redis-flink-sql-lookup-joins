@@ -92,6 +92,16 @@ services:
     networks:
       - demo-net
 
+  adminer:
+    image: adminer:4.8.1
+    container_name: adminer
+    restart: always
+    networks:
+      - demo-net
+    ports:
+      - 8080:8080
+    depends_on:
+      - postgres
 
 networks:
   demo-net:
