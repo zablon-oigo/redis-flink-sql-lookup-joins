@@ -39,3 +39,8 @@ data:
         'command' = 'set',
         'value.data.structure' = 'column'
     );
+
+
+    INSERT INTO redis_customer_discounts
+    SELECT customer_id, CAST(discount AS STRING)
+    FROM postgres_customer_discounts
