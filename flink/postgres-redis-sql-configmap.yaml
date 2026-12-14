@@ -26,3 +26,16 @@ data:
         'scan.startup.mode' = 'initial',
         'changelog-mode' = 'upsert'
     );
+
+    CREATE TABLE redis_customer_discounts (
+        customer_id STRING NOT NULL,
+        discount STRING,
+        PRIMARY KEY (customer_id) NOT ENFORCED
+    ) WITH (
+        'connector' = 'redis',
+        'host' = 'host.docker.internal',
+        'port' = '6379',
+        'redis-mode' = 'single',
+        'command' = 'set',
+        'value.data.structure' = 'column'
+    );
