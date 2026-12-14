@@ -30,3 +30,19 @@ spec:
         - name: sql
           configMap:
             name: postgres-to-redis-sql
+    jobManager:
+      resource:
+        memory: "1024m"
+        cpu: 0.5
+    taskManager:
+      resource:
+        memory: "1024m"
+        cpu: 0.5
+    job:
+      jarURI: local:///opt/flink/usrlib/flink-sql-runner.jar
+      entryClass: batch.SqlRunner
+      args:
+        - /opt/flink/sql/job.sql
+      parallelism: 1
+      upgradeMode: stateless
+      state: running
