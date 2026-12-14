@@ -9,3 +9,24 @@ spec:
   imagePullPolicy: Always
   flinkVersion: v1_20
   serviceAccount: flink
+  flinkConfiguration:
+    execution.checkpointing.interval: "10 s"
+    taskmanager.numberOfTaskSlots: "1"
+    restart-strategy.type: fixed-delay
+    restart-strategy.fixed-delay.attempts: "10"
+    restart-strategy.fixed-delay.delay: "10 s"
+  podTemplate:
+    metadata:
+      annotations:
+        sql-version: "1"
+    spec:
+      containers:
+        - name: flink-main-container
+          volumeMounts:
+            - name: sql
+              mountPath: /opt/flink/sql
+              readOnly: true
+      volumes:
+        - name: sql
+          configMap:
+            name: postgres-to-redis-sql
