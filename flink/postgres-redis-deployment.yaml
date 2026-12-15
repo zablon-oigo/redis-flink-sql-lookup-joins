@@ -9,12 +9,24 @@ spec:
   imagePullPolicy: Always
   flinkVersion: v1_20
   serviceAccount: flink
+
   flinkConfiguration:
     execution.checkpointing.interval: "10 s"
     taskmanager.numberOfTaskSlots: "1"
     restart-strategy.type: fixed-delay
     restart-strategy.fixed-delay.attempts: "10"
     restart-strategy.fixed-delay.delay: "10 s"
+
+  jobManager:
+    resource:
+      memory: "1024m"
+      cpu: 0.5
+
+  taskManager:
+    resource:
+      memory: "1024m"
+      cpu: 0.5
+
   podTemplate:
     metadata:
       annotations:
@@ -30,19 +42,12 @@ spec:
         - name: sql
           configMap:
             name: postgres-to-redis-sql
-    jobManager:
-      resource:
-        memory: "1024m"
-        cpu: 0.5
-    taskManager:
-      resource:
-        memory: "1024m"
-        cpu: 0.5
-    job:
-      jarURI: local:///opt/flink/usrlib/flink-sql-runner.jar
-      entryClass: batch.SqlRunner
-      args:
-        - /opt/flink/sql/job.sql
-      parallelism: 1
-      upgradeMode: stateless
-      state: running
+
+  job:
+    jarURI: local:///opt/flink/usrlib/flink-sql-runner.jar
+    entryClass: batch.SqlRunner
+    args:
+      - /opt/flink/sql/job.sql
+    parallelism: 1
+    upgradeMode: stateless
+    state: running
