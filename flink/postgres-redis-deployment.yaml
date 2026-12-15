@@ -32,12 +32,18 @@ spec:
       annotations:
         sql-version: "1"
     spec:
+      hostAliases:
+        - ip: "${DOCKER_GATEWAY_IP}"
+          hostnames:
+            - host.docker.internal
+
       containers:
         - name: flink-main-container
           volumeMounts:
             - name: sql
               mountPath: /opt/flink/sql
               readOnly: true
+
       volumes:
         - name: sql
           configMap:
