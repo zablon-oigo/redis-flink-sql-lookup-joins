@@ -45,7 +45,7 @@ services:
             connections:
               local-kafka:
                 properties:
-                  bootstrap.servers: "kafka:9092"
+                  bootstrap.servers: "kafka:29092"
 
   postgres:
     image: postgres:15
@@ -105,6 +105,35 @@ services:
       - 8080:8080
     depends_on:
       - postgres
+
+
+  kafka-init:
+    image: confluentinc/cp-kafka:7.9.0
+
+    depends_on:
+      - kafka
+
+    networks:
+      - demo-net
+
+    entrypoint: ["/bin/bash", "-c"]
+
+    command:
+      - >
+        sleep 15 &&
+        kafka-topics
+        --create
+        --if-not-exists
+        --topic orders
+        --bootstrap-server kafka:29092
+        --partitions 1
+        --replication-factor 1 &&
+        kafka-topics
+        --describe
+        --topic discounted-orders
+        --bootstrap-server kafka:29092
+
+    restart: "no"
 
 networks:
   demo-net:
