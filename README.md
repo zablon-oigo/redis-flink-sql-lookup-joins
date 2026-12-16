@@ -77,6 +77,26 @@ Create the Flink namespace if it does not already exist:
 kubectl create namespace flink --dry-run=client -o yaml | kubectl apply -f -
 ```
 
+Install cert-manager
+
+```sh
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.18.2/cert-manager.yaml
+```
+
+Wait until all pods are running:
+```sh
+kubectl get pods -n cert-manager
+```
+
+Install the Flink Kubernetes Operator
+```sh
+helm upgrade --install flink-kubernetes-operator \
+  flink-operator-repo/flink-kubernetes-operator \
+  --namespace flink \
+  --create-namespace
+```
+
+
 Apply the Kubernetes manifests:
 
 ```bash
@@ -96,7 +116,7 @@ Once the services are running, access the following interfaces:
 
 | Service | URL | Purpose |
 |---|---|---|
-| Flink Dashboard | http://localhost:30081 | Monitor Flink jobs and execution |
+| Flink Dashboard | http://localhost:30082 | Monitor Flink jobs and execution |
 | Redis Insight | http://localhost:8001 | Inspect Redis keys and values |
 | AKHQ | http://localhost:8087 | Explore Kafka topics and messages |
 
