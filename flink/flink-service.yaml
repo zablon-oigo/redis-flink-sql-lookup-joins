@@ -1,0 +1,33 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-to-redis-dashboard
+  namespace: flink
+spec:
+  type: NodePort
+  selector:
+    app: postgres-to-redis
+    component: jobmanager
+  ports:
+    - name: rest
+      port: 8081
+      targetPort: 8081
+      nodePort: 30081
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-lookup-join-dashboard
+  namespace: flink
+spec:
+  type: NodePort
+  selector:
+    app: redis-lookup-join
+    component: jobmanager
+  ports:
+    - name: rest
+      port: 8081
+      targetPort: 8081
+      nodePort: 30082
