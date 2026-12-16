@@ -15,5 +15,9 @@ Instead of querying PostgreSQL directly for every incoming order, Redis acts as 
 
 Apache Kafka handles the incoming order stream and the resulting discounted orders, while Flink performs the CDC synchronization and temporal lookup join.
 
+### Architecture Diagram
+<img width="804" height="437" alt="flink-cdc excalidraw" src="https://github.com/user-attachments/assets/963ede83-fa7c-43a8-ab2a-a70bac806162" />
+
+
 #### Flink Job
 <img width="1351" height="623" alt="image" src="https://github.com/user-attachments/assets/9844c618-2aa2-4671-a49b-712a95c856b2" />
