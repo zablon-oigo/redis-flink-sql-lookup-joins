@@ -18,6 +18,88 @@ Apache Kafka handles the incoming order stream and the resulting discounted orde
 ### Architecture Diagram
 <img width="804" height="437" alt="flink-cdc excalidraw" src="https://github.com/user-attachments/assets/963ede83-fa7c-43a8-ab2a-a70bac806162" />
 
+### Project Setup
+
+#### 1. Clone the Repository
+
+```bash
+git clone https://github.com/zablon-oigo/redis-flink-sql-lookup-joins.git
+cd redis-flink-sql-lookup-joins
+```
+
+#### 2. Start the Infrastructure
+
+Start the Docker Compose services:
+
+```bash
+docker compose up -d
+```
+
+Verify that the containers are running:
+
+```bash
+docker compose ps
+```
+
+#### 3. Configure the Docker Gateway IP
+
+The Flink pods need to access services running on the Docker host, including PostgreSQL, Redis, and Kafka.
+
+Retrieve the Docker gateway IP:
+
+```bash
+docker network inspect bridge \
+  --format='{{(index .IPAM.Config 0).Gateway}}'
+```
+
+The Kubernetes deployment template uses this variable:
+
+```yaml
+hostAliases:
+  - ip: "${DOCKER_GATEWAY_IP}"
+    hostnames:
+      - host.docker.internal
+```
+
+#### 4. Create the Kubernetes Cluster
+
+Create a multi-node Kind cluster:
+
+```bash
+kind create cluster --name demo --config kind-multi-node.yaml
+```
+
+#### 5. Deploy Flink Resources
+
+Create the Flink namespace if it does not already exist:
+
+```bash
+kubectl create namespace flink --dry-run=client -o yaml | kubectl apply -f -
+```
+
+Apply the Kubernetes manifests:
+
+```bash
+kubectl apply -f flink/
+```
+
+Check the deployed resources:
+
+```bash
+kubectl get pods -n flink
+kubectl get flinkdeployments -n flink
+```
+
+#### 6. Access the Web Interfaces
+
+Once the services are running, access the following interfaces:
+
+| Service | URL | Purpose |
+|---|---|---|
+| Flink Dashboard | http://localhost:30081 | Monitor Flink jobs and execution |
+| Redis Insight | http://localhost:8001 | Inspect Redis keys and values |
+| AKHQ | http://localhost:8087 | Explore Kafka topics and messages |
+
 
 #### Flink Job
 <img width="1351" height="623" alt="image" src="https://github.com/user-attachments/assets/9844c618-2aa2-4671-a49b-712a95c856b2" />
